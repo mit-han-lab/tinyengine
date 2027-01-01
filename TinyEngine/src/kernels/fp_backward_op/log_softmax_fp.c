@@ -13,7 +13,7 @@ tinyengine_status_fp LogSoftmax(const float* input_data, const uint16_t input_he
   const int depth = TN_MIN(input_depth, output_depth);
 
   for (int i = 0; i < outer_size; ++i) {
-    float max = FLT_MIN;
+    float max = -FLT_MAX;
     for (int c = 0; c < depth; ++c) {
       max = TN_MAX(max, input_data[i * depth + c]);
     }
